@@ -1,22 +1,22 @@
 # CSV 整理交付
 
-把几份列名相同、但列顺序或分隔符可能不同的 CSV 合成一份表。完全重复的行可以单独列出，内容冲突或缺编号的记录也会单独列出，并标上来源文件和行号。同时留下以后还能再跑的脚本。
+把列名相同的 CSV 合成一张表，文件的列顺序和分隔符可以不同。指定编号列后，同一编号出现两个金额，两行都会留下供你核对，并注明原文件和行号。完全重复的行也可以单独列出。
 
 ![一次 5000 行验收：3850 条整理结果，550 条待确认，600 条完全重复。](assets/result-map.svg)
 
 [下载示例](https://github.com/Yueyue673/csv-delivery-kit/archive/refs/heads/main.zip) · [查看运行记录](validation/batch-check.json) · [说明你需要怎样改](https://github.com/Yueyue673/csv-delivery-kit/issues/new?template=csv-task.yml)
 
-图里是一次合成数据验收，用了 3 个文件、共 5,000 条记录。交互式 HTML 报告在交付结果里，另外打开。也可以在本地复现：
+图中数字来自三份合成 CSV，共 5,000 条记录。要在自己的电脑上核对这组数字，运行：
 
 ```sh
 python verify_batch.py
 ```
 
-它会生成输入，把真正的命令行程序跑两遍，把每项输出字段和审核来源行与事先写好的预期结果比对，并确认输入文件没有被改动。两次运行得到的 CSV、JSON 和 HTML 在 Windows、Python 3.12.14 上逐字节相同。
+脚本生成输入文件，运行两次命令行程序，逐字段核对结果和待确认记录的来源行，同时检查输入文件的哈希值。Windows、Python 3.12.14 上的两次运行生成了逐字节相同的 CSV、JSON 和 HTML。
 
 ## 先看一个小例子
 
-[9 行示例](demo/inputs) 可以直接对着看：
+打开[两份示例输入](demo/inputs)，可以用下面几行核对输出。
 
 | 送进去的 | 你会拿到的 |
 | --- | --- |
@@ -27,7 +27,7 @@ python verify_batch.py
 
 两份文件、9 条输入，得到 5 条整理结果、3 条待确认、1 条完全重复。
 
-下载项目后，在本地打开 [demo/delivery/preview.html](demo/delivery/preview.html)。可以切换中英文，切换整理结果 / 待确认 / 重复，并下载全部结果文件。这份报告是自包含的，不加载外部脚本或字体。
+下载项目后，在浏览器打开本地的 [demo/delivery/preview.html](demo/delivery/preview.html)，就能分别查看整理结果、待确认记录和重复行。报告支持中英文，也可以下载完整结果文件。打开它无需联网加载脚本或字体。
 
 ## 如果要按你的文件改一版
 
@@ -39,7 +39,7 @@ python verify_batch.py
 
 [先说明你要的结果](https://github.com/Yueyue673/csv-delivery-kit/issues/new?template=csv-task.yml)。用一份编造或脱敏的输入输出例子就可以开始谈。真正的规则、价格和交付日期会在开工前确认。Issue 是公开的，不要放真实客户数据。
 
-工具本身按 MIT 许可免费使用。付费部分是按约定规则改适、核对这些输入，并整理交付。程序本身没有收款功能。交付完成不等于成交或到账。
+工具按 MIT 许可免费使用。25 美元起的报价用于按约定修改脚本、核对输入、整理交付。程序没有收款功能，交付记录也不代表已经成交或到账。
 
 ## 自己运行
 
@@ -82,12 +82,12 @@ MIT 许可。纯文本说明见 [README.txt](README.txt)。
 <details>
 <summary>English</summary>
 
-This tool merges CSV files that share the same column names, even when the column order or separators differ. Exact duplicate rows can be listed separately. Conflicting records or missing IDs go to an exception file, with the original file and line number. You also get a script you can run again.
+Merge CSV exports that use the same column names, even when the columns are in a different order or the files use different delimiters. Set `--key` to send conflicting and missing IDs to `exceptions.csv`, with their original files and line numbers. Add `--dedupe-exact` to keep one copy of each identical row and list the extras in `duplicates.csv`.
 
 The diagram is from a synthetic check with 3 files and 5,000 records: 3,850 clean, 550 for review, 600 exact duplicates. Reproduce it with `python verify_batch.py`. Both runs produced identical CSV, JSON and HTML files on Windows with Python 3.12.14.
 
 A paid adaptation starts at US$25 for up to 3 CSVs, 5,000 records and 20 columns under one agreed rule set. The tool itself stays free under MIT. Open an issue with a made-up or redacted example; confirm the rules, price and date before work starts. Do not post real client data in the public issue.
 
-Requires Python 3.10+ and the standard library. Keep `preview_template.html` beside `csv_delivery.py`. See the Chinese text for the full command, flags and Excel import notes.
+With Python 3.10 or newer, keep `preview_template.html` beside `csv_delivery.py` and run the command under [自己运行](#自己运行). The script uses only the standard library. To inspect the sample output, open `demo/delivery/preview.html` locally and switch the report to English. In Excel, import ID columns as text to keep leading zeros.
 
 </details>

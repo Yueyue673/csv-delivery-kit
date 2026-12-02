@@ -1,12 +1,12 @@
 name: CSV adaptation request
-description: Describe a CSV result you need and ask for a small fixed-price adaptation.
+description: Request a fixed-price change to how the tool handles your CSV files.
 title: "CSV task: "
 body:
   - type: markdown
     attributes:
       value: |
-        A short description is enough to start. Price and timing are confirmed after reviewing the task.
-        This is a public thread: use made-up or redacted examples. Keep customer records and account details private.
+        Tell us what you want the finished CSV to look like. We'll confirm the price and delivery date after reviewing the request.
+        Anyone can read this issue. Please use made-up or redacted examples and keep customer records and account details private.
   - type: textarea
     id: result
     attributes:
